@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第31章·如来与观音：最聪明的局中人 — 三国少年精读</title>
+<style>
+  /* ─── 设计系统 ─────────────────────────────────────── */
+  :root {
+    --red:       #C0392B;
+    --red-light: #F5E8E7;
+    --gold:      #D4A017;
+    --gold-light:#FDF3D8;
+    --ink:       #1A1208;
+    --ink-mid:   #4A3728;
+    --ink-soft:  #7A6550;
+    --paper:     #FAF6F0;
+    --paper-warm:#F2EBE0;
+    --blue:      #2471A3;
+    --blue-light:#EBF5FB;
+    --green:     #1E8449;
+    --green-light:#E9F7EF;
+    --purple:    #7D3C98;
+    --purple-light:#F4ECF7;
+    --border:    #E0D5C5;
+
+    --font-head: 'PingFang SC', 'Microsoft YaHei', 'Noto Serif CJK SC', serif;
+    --font-body: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --r:         12px;
+    --r-sm:      8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: #E8E0D5;
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── 整体布局 ─────────────────────────────────────── */
+  .book {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 8px 60px rgba(0,0,0,.25);
+  }
+
+  /* ─── 书脊 ─────────────────────────────────────────── */
+  .spine {
+    height: 8px;
+    background: linear-gradient(90deg, var(--red) 0%, #8B1A0E 40%, var(--red) 100%);
+  }
+
+  /* ─── 顶部导航 ─────────────────────────────────────── */
+  .topbar {
+    background: var(--red);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 32px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .topbar-title { font-weight: 700; font-size: 15px; }
+  .topbar-info { opacity: .8; }
+  .chapter-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  /* ─── 章节头 ─────────────────────────────────────────── */
+  .chapter-hero {
+    background: linear-gradient(135deg, #2C0E0A 0%, #6B1A0E 50%, #8B2010 100%);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-hero::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(212,160,23,.12);
+    pointer-events: none;
+  }
+  .chapter-hero::after {
+    content: '三國';
+    position: absolute;
+    bottom: -10px; right: 32px;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,.04);
+    font-family: var(--font-head);
+    letter-spacing: -5px;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .chapter-number {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .chapter-title {
+    color: white;
+    font-size: 40px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .chapter-subtitle {
+    color: rgba(255,255,255,.6);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-tag {
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.85);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+  }
+
+  /* ─── 学习目标 ─────────────────────────────────────── */
+  .objectives {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 20px 28px;
+    margin: 32px 40px 0;
+    border-radius: 0 var(--r) var(--r) 0;
+  }
+  .objectives-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: .1em;
+    margin-bottom: 10px;
+  }
+  .objectives ul { padding-left: 0; list-style: none; }
+  .objectives li {
+    padding: 4px 0 4px 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--ink-mid);
+  }
+  .objectives li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* ─── 正文区域 ─────────────────────────────────────── */
+  .content { padding: 40px 48px; }
+
+  /* ─── 节标题 ─────────────────────────────────────────── */
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    color: var(--red);
+    margin: 40px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span.icon {
+    width: 32px; height: 32px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ─── 正文段落 ─────────────────────────────────────── */
+  .prose p {
+    font-size: 16px;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+  .prose p:first-child::first-letter {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--red);
+    float: left;
+    line-height: 1;
+    margin: 4px 8px 0 0;
+    font-family: var(--font-head);
+  }
+
+  /* ─── 原文引用 ─────────────────────────────────────── */
+  .quote-block {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 0 var(--r) var(--r) 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-size: 60px;
+    color: var(--red);
+    opacity: .15;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote-text {
+    font-family: var(--font-head);
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .quote-source {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: .05em;
+  }
+
+  /* ─── 人物卡片 ─────────────────────────────────────── */
+  .character-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .char-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .char-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .char-avatar {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+  .char-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.08));
+  }
+  .char-body { padding: 14px; }
+  .char-name {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .char-alias {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .char-trait {
+    font-size: 12px;
+    background: var(--red-light);
+    color: var(--red);
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .char-desc {
+    font-size: 13px;
+    color: var(--ink-mid);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ─── 人物阵营 ─────────────────────────────────────── */
+  .char-card.wei .char-avatar { background: linear-gradient(135deg, #1A3A6B, #2C5F8E); }
+  .char-card.shu .char-avatar { background: linear-gradient(135deg, #1A5C1A, #2E8B2E); }
+  .char-card.wu  .char-avatar { background: linear-gradient(135deg, #8B1A0E, #C0392B); }
+  .char-card.wei .char-trait { background: #EBF5FB; color: #1A5276; }
+  .char-card.shu .char-trait { background: #E9F7EF; color: #1E8449; }
+  .char-card.wu  .char-trait { background: #F5E8E7; color: #C0392B; }
+
+  /* ─── 知识点框 ─────────────────────────────────────── */
+  .knowledge-box {
+    border: 2px solid var(--blue);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .knowledge-header {
+    background: var(--blue);
+    color: white;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .knowledge-body {
+    background: var(--blue-light);
+    padding: 20px 24px;
+  }
+  .knowledge-body p {
+    font-size: 14px;
+    color: #1A2C3D;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .knowledge-body p:last-child { margin-bottom: 0; }
+
+  /* ─── 时间轴 ─────────────────────────────────────── */
+  .timeline { margin: 24px 0; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+    align-items: flex-start;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 40px; height: 40px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+    letter-spacing: -.5px;
+  }
+  .timeline-dot.gold { background: var(--gold); color: var(--ink); }
+  .timeline-dot.green { background: var(--green); }
+  .timeline-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+    flex: 1;
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+  .timeline-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── 对话气泡 ─────────────────────────────────────── */
+  .dialogue { margin: 24px 0; }
+  .bubble-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .bubble-row.right { flex-direction: row-reverse; }
+  .bubble-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .bubble {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    max-width: 70%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    position: relative;
+  }
+  .bubble.right { background: var(--red-light); border-color: #F0C0BC; }
+  .bubble-speaker {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: .05em;
+    margin-bottom: 4px;
+  }
+  .bubble-text {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.6;
+    font-family: var(--font-head);
+  }
+  .bubble.right .bubble-text { color: var(--red); }
+
+  /* ─── 关系图 ─────────────────────────────────────── */
+  .relation-map {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .relation-map-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    letter-spacing: .1em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .relation-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .rel-node {
+    background: var(--paper-warm);
+    border: 2px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .rel-node.center {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+  .rel-node-name {
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .rel-node-role {
+    font-size: 11px;
+    opacity: .7;
+    margin-top: 2px;
+  }
+  .rel-arrow {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .rel-arrow-line {
+    width: 60px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+  .rel-arrow-line::after {
+    content: '▶';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    font-size: 10px;
+    color: var(--border);
+  }
+
+  /* ─── 词汇表 ─────────────────────────────────────── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .vocab-item {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+  }
+  .vocab-word {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-family: var(--font-head);
+  }
+  .vocab-pinyin {
+    font-size: 11px;
+    color: var(--red);
+    margin-bottom: 6px;
+    letter-spacing: .05em;
+  }
+  .vocab-meaning {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  /* ─── 重要提示 ─────────────────────────────────────── */
+  .callout {
+    display: flex;
+    gap: 16px;
+    background: var(--purple-light);
+    border: 1px solid #D5B8E8;
+    border-radius: var(--r);
+    padding: 18px 20px;
+    margin: 20px 0;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--purple);
+    margin-bottom: 4px;
+    letter-spacing: .05em;
+  }
+  .callout-text {
+    font-size: 14px;
+    color: #4A2060;
+    line-height: 1.7;
+  }
+
+  /* ─── 思考题 ─────────────────────────────────────── */
+  .questions {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: var(--r);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .questions-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .questions ol { padding-left: 0; list-style: none; }
+  .questions li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 15px;
+    color: #1A3D26;
+    border-bottom: 1px dashed rgba(30,132,73,.2);
+    line-height: 1.6;
+  }
+  .questions li:last-child { border-bottom: none; }
+  .questions li::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 0;
+    width: 24px; height: 24px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    top: 10px;
+  }
+
+  /* ─── 本章小结 ─────────────────────────────────────── */
+  .chapter-summary {
+    background: linear-gradient(135deg, #2C0E0A, #6B1A0E);
+    color: white;
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-summary::before {
+    content: '总结';
+    position: absolute;
+    right: 32px; bottom: -20px;
+    font-size: 100px;
+    font-weight: 900;
+    opacity: .06;
+    font-family: var(--font-head);
+  }
+  .summary-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-family: var(--font-head);
+  }
+  .summary-points { list-style: none; }
+  .summary-points li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 15px;
+    color: rgba(255,255,255,.85);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    line-height: 1.7;
+  }
+  .summary-points li:last-child { border-bottom: none; }
+  .summary-points li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 14px;
+    top: 13px;
+  }
+  .one-liner {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: rgba(212,160,23,.15);
+    border: 1px solid rgba(212,160,23,.3);
+    border-radius: var(--r-sm);
+    font-size: 16px;
+    color: var(--gold);
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  /* ─── 评分区 ─────────────────────────────────────── */
+  .progress-bar {
+    background: var(--paper-warm);
+    padding: 24px 48px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    border-top: 2px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .progress-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: .1em;
+  }
+  .stars { font-size: 24px; letter-spacing: 4px; color: #CCC; }
+  .stars span { color: var(--gold); }
+  .next-chapter {
+    margin-left: auto;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .05em;
+    transition: opacity .2s;
+  }
+  .next-chapter:hover { opacity: .85; }
+
+  /* ─── 封面页 ─────────────────────────────────────── */
+  .book-cover {
+    background: linear-gradient(160deg, #1A0804 0%, #3D1005 40%, #6B1A0E 80%, #8B2010 100%);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,160,23,.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,.08);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .cover-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-main-title {
+    font-family: var(--font-head);
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+  .cover-sub-title {
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,.55);
+    max-width: 380px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 40px;
+  }
+  .cover-emoji-row {
+    display: flex;
+    gap: 16px;
+    font-size: 40px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 32px;
+  }
+  .cover-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,.3);
+    letter-spacing: .1em;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+    opacity: .5;
+  }
+
+  /* ─── 目录页 ─────────────────────────────────────── */
+  .toc {
+    background: var(--paper-warm);
+    padding: 40px 48px;
+    border-bottom: 2px solid var(--border);
+  }
+  .toc-title {
+    font-size: 28px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    color: var(--ink);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .toc-item:hover { border-color: var(--red); background: var(--red-light); }
+  .toc-num {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--red);
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .toc-item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+  .toc-item-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .toc-page {
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+  .toc-item.active { border-color: var(--red); background: var(--red); }
+  .toc-item.active .toc-num,
+  .toc-item.active .toc-item-title { color: white; }
+  .toc-item.active .toc-item-sub,
+  .toc-item.active .toc-page { color: rgba(255,255,255,.7); }
+
+  /* ─── 响应式 ─────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .content { padding: 24px 20px; }
+    .chapter-hero { padding: 40px 24px 32px; }
+    .chapter-title { font-size: 28px; }
+    .character-row { grid-template-columns: 1fr 1fr; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .cover-main-title { font-size: 52px; }
+    .progress-bar { padding: 20px 24px; }
+    .chapter-summary { padding: 32px 24px; }
+    .objectives { margin: 20px 20px 0; }
+    .topbar { padding: 10px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="book">
+  <div class="spine"></div>
+  <div class="topbar">
+    <div class="topbar-title">🐉 三国演义·少年精读</div>
+    <div class="chapter-badge">第五部·人物专题·第31章</div>
+    <div class="topbar-info">西游全书</div>
+  </div>
+  <div class="chapter-hero">
+    <div class="chapter-number">CHAPTER 31 / 54</div>
+    <div class="chapter-title">如来与观音：最聪明的局中人</div>
+    <div class="chapter-subtitle">取经背后的更大谋划</div>
+    <div class="hero-tags"><span class="hero-tag">☀️ 如来</span><span class="hero-tag">🌸 观音</span><span class="hero-tag">🧠 谋划</span><span class="hero-tag">🎭 局中人</span></div>
+  </div>
+  <div class="objectives">
+    <div class="objectives-title">🎯 本章学习目标</div>
+    <ul><li>理解如来设计取经的真正目的</li><li>感受观音在取经中的角色</li><li>思考更大格局的谋划</li><li>学习用全局视角看问题</li></ul>
+  </div>
+  <div class="content">
+    <div class="section-title"><span class="icon">人</span>主要人物</div>
+    <div class="character-row"><div class="char-card wei"><div class="char-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">☀️</div><div class="char-body"><div class="char-name">如来佛祖</div><div class="char-alias">大雷音寺主，西方教主</div><div class="char-trait" style="background:#EBF5FB;color:#1A5276">最大的局中人</div><div class="char-desc">整个取经是如来设计的局：派观音去东土寻访取经人，安排沿途保护，设计九九八十一难……取经看似是唐僧的旅程，实则是如来精心安排的一场大考。</div></div></div><div class="char-card wei"><div class="char-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">🌸</div><div class="char-body"><div class="char-name">观音菩萨</div><div class="char-alias">大慈大悲救苦救难</div><div class="char-trait" style="background:#EBF5FB;color:#1A5276">如来的执行者</div><div class="char-desc">如来最重要的执行者，授金箍给唐僧、安排白龙马、收服红孩儿……观音几乎参与了取经路上所有关键节点，是整个取经工程的现场总指挥。</div></div></div></div>
+    <div class="knowledge-box">
+      <div class="knowledge-header">📖 故事背景</div>
+      <div class="knowledge-body"><p>取经不是偶然发生的，是如来精心设计的：他的弟子金蝉子被贬，正好可以历练；东土大唐佛法不兴，需要真经；沿途各地有妖怪阻拦，但大多数妖怪其实是神仙坐骑或弟子……整个取经路，都在如来和观音的掌控之中。这不是一次危险的旅程，而是一次精心设计的成长考验。</p></div>
+    </div>
+    <div class="section-title"><span class="icon">文</span>经典原文</div>
+    <div class="quote-block"><div class="quote-text">如来道：「<strong>我这里虽有三藏真经，无人去取。我待自己去，东土众生，未沐恩波，要等唐僧来取，传授东土，普济众生。</strong>」</div><div class="quote-source">——《西游记》第八回，如来的谋划</div></div><div class="quote-block"><div class="quote-text">观音道：「<strong>贫僧奉如来佛旨，前来东土寻访取经人，途中留心保护，安排各难。</strong>」</div><div class="quote-source">——《西游记》，观音的使命</div></div>
+    <div class="section-title"><span class="icon">话</span>关键对话</div><div class="dialogue"><div class="bubble-row "><div class="bubble-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">☀️</div><div class="bubble "><div class="bubble-speaker">如来，向众菩萨说明谋划</div><div class="bubble-text">东土大唐需要真经，需要一个虔诚的取经人走过来，这一路的考验，我已安排好。</div></div></div><div class="bubble-row right"><div class="bubble-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">🌸</div><div class="bubble right"><div class="bubble-speaker">观音，领命</div><div class="bubble-text">弟子明白，我去东土寻访取经人，并沿途安置。</div></div></div><div class="bubble-row "><div class="bubble-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">☀️</div><div class="bubble "><div class="bubble-speaker">如来，微笑</div><div class="bubble-text">记住，沿途的难，都是考验，不要让他们真的死，但也不要太容易。</div></div></div><div class="bubble-row right"><div class="bubble-avatar" style="background:linear-gradient(135deg,#1A3A6B,#2C5F8E)">🌸</div><div class="bubble right"><div class="bubble-speaker">观音</div><div class="bubble-text">是，我去安排。</div></div></div></div>
+    <div class="section-title"><span class="icon">轴</span>事件脉络</div>
+    <div class="timeline"><div class="timeline-item"><div class="timeline-dot ">谋划</div><div class="timeline-content"><div class="timeline-title">如来设计取经，观音领命</div><div class="timeline-desc">如来在大雷音寺宣布要向东土传经，命观音去东土寻访取经人，并安排沿途。</div></div></div><div class="timeline-item"><div class="timeline-dot gold">选人</div><div class="timeline-content"><div class="timeline-title">金蝉子转世，成为理想人选</div><div class="timeline-desc">如来弟子金蝉子被贬下凡，积累了十世功德，正是最理想的取经人选，如来安排他为唐僧。</div></div></div><div class="timeline-item"><div class="timeline-dot ">安排</div><div class="timeline-content"><div class="timeline-title">沿途法宝、难关全部安置好</div><div class="timeline-desc">观音送出金箍、白马、沙僧……九十九道难关，大多数都有神仙背后操控，绝非真正的死局。</div></div></div><div class="timeline-item"><div class="timeline-dot green">完成</div><div class="timeline-content"><div class="timeline-title">取经完成，大局已成</div><div class="timeline-desc">唐僧取经成功，正好验证了如来的谋划——这是一场完美的考验，没有人真正失败，只有人真正成长。</div></div></div></div>
+    
+    <div class="section-title"><span class="icon">词</span>重要词汇</div>
+    <div class="vocab-grid"><div class="vocab-item"><div class="vocab-word">局中人</div><div class="vocab-pinyin">ju zhong ren</div><div class="vocab-meaning">在棋局或谋划中的人，既指布局者（如来），也可指被局的人（唐僧师徒）。西游记中，最大的局中人是如来。</div></div><div class="vocab-item"><div class="vocab-word">谋划</div><div class="vocab-pinyin">mou hua</div><div class="vocab-meaning">精心设计和安排。如来对取经的谋划，是整部西游记最大的幕后故事，取经路上的一切都在他的安排之中。</div></div><div class="vocab-item"><div class="vocab-word">成长考验</div><div class="vocab-pinyin">cheng zhang kao yan</div><div class="vocab-meaning">专门为了让人成长而设计的考验。整个取经路，实质上是如来为唐僧和孙悟空设计的成长考验。</div></div><div class="vocab-item"><div class="vocab-word">东土</div><div class="vocab-pinyin">dong tu</div><div class="vocab-meaning">东方的土地，指中国（大唐）。如来把东土称为东土，是从灵山的视角看中国的方位。</div></div></div>
+    <div class="callout">
+      <div class="callout-icon">🎲</div>
+      <div>
+        <div class="callout-title">有趣的历史事实</div>
+        <div class="callout-text">西游记有个有趣的细节：取经路上遇到的大多数妖怪，都是天庭神仙的坐骑或弟子下凡。青牛精是太上老君的，赛太岁是观音的，大鹏是如来舅父……这说明整条取经路，都在神仙的掌控中，没有一个妖怪是如来不知道的。取经之路，其实是一条被安排好的路。</div>
+      </div>
+    </div>
+    <div class="questions">
+      <div class="questions-title">🤔 动动脑筋</div>
+      <ol><li data-num="1">如来事先安排好了取经路上的一切，你认为这场考验是公平的吗？</li><li data-num="2">如果唐僧知道取经路是如来设计的考验，他还会那么虔诚地走完吗？</li><li data-num="3">观音在取经中起了多大的作用，你认为她功劳大还是悟空功劳大？</li><li data-num="4">「最大的局中人」是什么感觉？你生活中有没有人是这样的角色？</li></ol>
+    </div>
+  </div>
+  <div class="chapter-summary">
+    <div class="summary-title">📝 本章总结</div>
+    <ul class="summary-points"><li>如来和观音是整个取经的幕后设计者，唐僧师徒以为是在冒险，实则一切都在神仙的掌控之中。</li><li>这个设定揭示了一个深刻的哲理：有时候，我们以为的困难，其实是更大智慧为我们安排的成长机会。</li><li>如来和观音的谋划，是西游记最宏大的叙事设计，把个人的旅程和宇宙的大局联系在一起。</li></ul>
+    <div class="one-liner">⭐ 一句话记住本章：<br>唐僧师徒以为自己是在九死一生地取经，但如来早就安排好了一切——这不是一场真正危险的旅程，而是一场精心设计的成长考验。</div>
+  </div>
+  <div class="progress-bar">
+    <div>
+      <div class="progress-label">阅读进度</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+        <div style="width:160px;height:8px;background:#E0D5C5;border-radius:4px;overflow:hidden;">
+          <div style="width:57%;height:100%;background:var(--red);border-radius:4px;"></div>
+        </div>
+        <span style="font-size:12px;color:var(--ink-soft);">第 31 章 / 共 54 章 (57%)</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
+      <a href="ch30.html" style="font-size:13px;color:var(--ink-soft);text-decoration:none;">← 第30章</a>
+      <a href="index.html" style="font-size:13px;color:var(--ink-soft);text-decoration:none;">🏠 目录</a>
+      <a href="characters.html" style="font-size:13px;color:var(--ink-soft);text-decoration:none;">👥 人物</a>
+      <button class="next-chapter" onclick="location.href='ch32.html'">第32章：西游记的神话世界 →</button>
+    </div>
+  </div>
+  <div class="spine"></div>
+</div>
+</body>
+</html>

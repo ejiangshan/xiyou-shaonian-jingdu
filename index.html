@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>西游记 · 少年精读</title>
+<style>
+
+  /* ─── 设计系统 ─────────────────────────────────────── */
+  :root {
+    --red:       #C0392B;
+    --red-light: #F5E8E7;
+    --gold:      #D4A017;
+    --gold-light:#FDF3D8;
+    --ink:       #1A1208;
+    --ink-mid:   #4A3728;
+    --ink-soft:  #7A6550;
+    --paper:     #FAF6F0;
+    --paper-warm:#F2EBE0;
+    --blue:      #2471A3;
+    --blue-light:#EBF5FB;
+    --green:     #1E8449;
+    --green-light:#E9F7EF;
+    --purple:    #7D3C98;
+    --purple-light:#F4ECF7;
+    --border:    #E0D5C5;
+
+    --font-head: 'PingFang SC', 'Microsoft YaHei', 'Noto Serif CJK SC', serif;
+    --font-body: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --r:         12px;
+    --r-sm:      8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: #E8E0D5;
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── 整体布局 ─────────────────────────────────────── */
+  .book {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 8px 60px rgba(0,0,0,.25);
+  }
+
+  /* ─── 书脊 ─────────────────────────────────────────── */
+  .spine {
+    height: 8px;
+    background: linear-gradient(90deg, var(--red) 0%, #8B1A0E 40%, var(--red) 100%);
+  }
+
+  /* ─── 顶部导航 ─────────────────────────────────────── */
+  .topbar {
+    background: var(--red);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 32px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  .topbar-title { font-weight: 700; font-size: 15px; }
+  .topbar-info { opacity: .8; }
+  .chapter-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  /* ─── 章节头 ─────────────────────────────────────────── */
+  .chapter-hero {
+    background: linear-gradient(135deg, #2C0E0A 0%, #6B1A0E 50%, #8B2010 100%);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-hero::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(212,160,23,.12);
+    pointer-events: none;
+  }
+  .chapter-hero::after {
+    content: '三國';
+    position: absolute;
+    bottom: -10px; right: 32px;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,.04);
+    font-family: var(--font-head);
+    letter-spacing: -5px;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .chapter-number {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .chapter-title {
+    color: white;
+    font-size: 40px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .chapter-subtitle {
+    color: rgba(255,255,255,.6);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hero-tag {
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.85);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+  }
+
+  /* ─── 学习目标 ─────────────────────────────────────── */
+  .objectives {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 20px 28px;
+    margin: 32px 40px 0;
+    border-radius: 0 var(--r) var(--r) 0;
+  }
+  .objectives-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: .1em;
+    margin-bottom: 10px;
+  }
+  .objectives ul { padding-left: 0; list-style: none; }
+  .objectives li {
+    padding: 4px 0 4px 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--ink-mid);
+  }
+  .objectives li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 7px;
+  }
+
+  /* ─── 正文区域 ─────────────────────────────────────── */
+  .content { padding: 40px 48px; }
+
+  /* ─── 节标题 ─────────────────────────────────────────── */
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    color: var(--red);
+    margin: 40px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title span.icon {
+    width: 32px; height: 32px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ─── 正文段落 ─────────────────────────────────────── */
+  .prose p {
+    font-size: 16px;
+    color: var(--ink-mid);
+    line-height: 1.9;
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+  .prose p:first-child::first-letter {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--red);
+    float: left;
+    line-height: 1;
+    margin: 4px 8px 0 0;
+    font-family: var(--font-head);
+  }
+
+  /* ─── 原文引用 ─────────────────────────────────────── */
+  .quote-block {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--red);
+    border-radius: 0 var(--r) var(--r) 0;
+    padding: 20px 24px;
+    margin: 24px 0;
+    position: relative;
+  }
+  .quote-block::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 16px;
+    font-size: 60px;
+    color: var(--red);
+    opacity: .15;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote-text {
+    font-family: var(--font-head);
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+  .quote-source {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: .05em;
+  }
+
+  /* ─── 人物卡片 ─────────────────────────────────────── */
+  .character-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .char-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .char-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .char-avatar {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+  .char-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.08));
+  }
+  .char-body { padding: 14px; }
+  .char-name {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .char-alias {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .char-trait {
+    font-size: 12px;
+    background: var(--red-light);
+    color: var(--red);
+    padding: 2px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 600;
+  }
+  .char-desc {
+    font-size: 13px;
+    color: var(--ink-mid);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ─── 人物阵营 ─────────────────────────────────────── */
+  .char-card.wei .char-avatar { background: linear-gradient(135deg, #1A3A6B, #2C5F8E); }
+  .char-card.shu .char-avatar { background: linear-gradient(135deg, #1A5C1A, #2E8B2E); }
+  .char-card.wu  .char-avatar { background: linear-gradient(135deg, #8B1A0E, #C0392B); }
+  .char-card.wei .char-trait { background: #EBF5FB; color: #1A5276; }
+  .char-card.shu .char-trait { background: #E9F7EF; color: #1E8449; }
+  .char-card.wu  .char-trait { background: #F5E8E7; color: #C0392B; }
+
+  /* ─── 知识点框 ─────────────────────────────────────── */
+  .knowledge-box {
+    border: 2px solid var(--blue);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .knowledge-header {
+    background: var(--blue);
+    color: white;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: .05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .knowledge-body {
+    background: var(--blue-light);
+    padding: 20px 24px;
+  }
+  .knowledge-body p {
+    font-size: 14px;
+    color: #1A2C3D;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .knowledge-body p:last-child { margin-bottom: 0; }
+
+  /* ─── 时间轴 ─────────────────────────────────────── */
+  .timeline { margin: 24px 0; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+    align-items: flex-start;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 40px; height: 40px;
+    background: var(--red);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--paper);
+    letter-spacing: -.5px;
+  }
+  .timeline-dot.gold { background: var(--gold); color: var(--ink); }
+  .timeline-dot.green { background: var(--green); }
+  .timeline-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+    flex: 1;
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+  .timeline-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── 对话气泡 ─────────────────────────────────────── */
+  .dialogue { margin: 24px 0; }
+  .bubble-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .bubble-row.right { flex-direction: row-reverse; }
+  .bubble-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .bubble {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    max-width: 70%;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    position: relative;
+  }
+  .bubble.right { background: var(--red-light); border-color: #F0C0BC; }
+  .bubble-speaker {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: .05em;
+    margin-bottom: 4px;
+  }
+  .bubble-text {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.6;
+    font-family: var(--font-head);
+  }
+  .bubble.right .bubble-text { color: var(--red); }
+
+  /* ─── 关系图 ─────────────────────────────────────── */
+  .relation-map {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .relation-map-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    letter-spacing: .1em;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .relation-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .rel-node {
+    background: var(--paper-warm);
+    border: 2px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .rel-node.center {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+  .rel-node-name {
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .rel-node-role {
+    font-size: 11px;
+    opacity: .7;
+    margin-top: 2px;
+  }
+  .rel-arrow {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .rel-arrow-line {
+    width: 60px;
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+  .rel-arrow-line::after {
+    content: '▶';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    font-size: 10px;
+    color: var(--border);
+  }
+
+  /* ─── 词汇表 ─────────────────────────────────────── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .vocab-item {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 12px 16px;
+  }
+  .vocab-word {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-family: var(--font-head);
+  }
+  .vocab-pinyin {
+    font-size: 11px;
+    color: var(--red);
+    margin-bottom: 6px;
+    letter-spacing: .05em;
+  }
+  .vocab-meaning {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  /* ─── 重要提示 ─────────────────────────────────────── */
+  .callout {
+    display: flex;
+    gap: 16px;
+    background: var(--purple-light);
+    border: 1px solid #D5B8E8;
+    border-radius: var(--r);
+    padding: 18px 20px;
+    margin: 20px 0;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .callout-title {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--purple);
+    margin-bottom: 4px;
+    letter-spacing: .05em;
+  }
+  .callout-text {
+    font-size: 14px;
+    color: #4A2060;
+    line-height: 1.7;
+  }
+
+  /* ─── 思考题 ─────────────────────────────────────── */
+  .questions {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: var(--r);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .questions-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .questions ol { padding-left: 0; list-style: none; }
+  .questions li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 15px;
+    color: #1A3D26;
+    border-bottom: 1px dashed rgba(30,132,73,.2);
+    line-height: 1.6;
+  }
+  .questions li:last-child { border-bottom: none; }
+  .questions li::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 0;
+    width: 24px; height: 24px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    top: 10px;
+  }
+
+  /* ─── 本章小结 ─────────────────────────────────────── */
+  .chapter-summary {
+    background: linear-gradient(135deg, #2C0E0A, #6B1A0E);
+    color: white;
+    padding: 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-summary::before {
+    content: '总结';
+    position: absolute;
+    right: 32px; bottom: -20px;
+    font-size: 100px;
+    font-weight: 900;
+    opacity: .06;
+    font-family: var(--font-head);
+  }
+  .summary-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-family: var(--font-head);
+  }
+  .summary-points { list-style: none; }
+  .summary-points li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 15px;
+    color: rgba(255,255,255,.85);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    line-height: 1.7;
+  }
+  .summary-points li:last-child { border-bottom: none; }
+  .summary-points li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 14px;
+    top: 13px;
+  }
+  .one-liner {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: rgba(212,160,23,.15);
+    border: 1px solid rgba(212,160,23,.3);
+    border-radius: var(--r-sm);
+    font-size: 16px;
+    color: var(--gold);
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  /* ─── 评分区 ─────────────────────────────────────── */
+  .progress-bar {
+    background: var(--paper-warm);
+    padding: 24px 48px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    border-top: 2px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .progress-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: .1em;
+  }
+  .stars { font-size: 24px; letter-spacing: 4px; color: #CCC; }
+  .stars span { color: var(--gold); }
+  .next-chapter {
+    margin-left: auto;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .05em;
+    transition: opacity .2s;
+  }
+  .next-chapter:hover { opacity: .85; }
+
+  /* ─── 封面页 ─────────────────────────────────────── */
+  .book-cover {
+    background: linear-gradient(160deg, #1A0804 0%, #3D1005 40%, #6B1A0E 80%, #8B2010 100%);
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,160,23,.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .book-cover::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,.08);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .cover-badge {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-main-title {
+    font-family: var(--font-head);
+    font-size: 72px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,.3);
+  }
+  .cover-sub-title {
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,.55);
+    max-width: 380px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 40px;
+  }
+  .cover-emoji-row {
+    display: flex;
+    gap: 16px;
+    font-size: 40px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 32px;
+  }
+  .cover-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,.3);
+    letter-spacing: .1em;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+    opacity: .5;
+  }
+
+  /* ─── 目录页 ─────────────────────────────────────── */
+  .toc {
+    background: var(--paper-warm);
+    padding: 40px 48px;
+    border-bottom: 2px solid var(--border);
+  }
+  .toc-title {
+    font-size: 28px;
+    font-weight: 900;
+    font-family: var(--font-head);
+    color: var(--ink);
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--red);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .toc-item:hover { border-color: var(--red); background: var(--red-light); }
+  .toc-num {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--red);
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .toc-item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+  .toc-item-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+  }
+  .toc-page {
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+  .toc-item.active { border-color: var(--red); background: var(--red); }
+  .toc-item.active .toc-num,
+  .toc-item.active .toc-item-title { color: white; }
+  .toc-item.active .toc-item-sub,
+  .toc-item.active .toc-page { color: rgba(255,255,255,.7); }
+
+  /* ─── 响应式 ─────────────────────────────────────── */
+  @media (max-width: 700px) {
+    .content { padding: 24px 20px; }
+    .chapter-hero { padding: 40px 24px 32px; }
+    .chapter-title { font-size: 28px; }
+    .character-row { grid-template-columns: 1fr 1fr; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .cover-main-title { font-size: 52px; }
+    .progress-bar { padding: 20px 24px; }
+    .chapter-summary { padding: 32px 24px; }
+    .objectives { margin: 20px 20px 0; }
+    .topbar { padding: 10px 20px; }
+  }
+
+.index-hero {
+  background:linear-gradient(160deg,#1A0A00 0%,#3D1A00 40%,#7B3A00 80%,#C8860A 100%);
+  padding:64px 48px;text-align:center;position:relative;overflow:hidden;
+}
+</style>
+</head>
+<body>
+<div class="book">
+  <div class="spine"></div>
+  <div class="topbar">
+    <div class="topbar-title">🐒 西游记·少年精读</div>
+    <div class="chapter-badge">目 录</div>
+    <div class="topbar-info">54章 · 适合10-14岁</div>
+  </div>
+
+  <div class="index-hero">
+    <div style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.3em;margin-bottom:16px;">少年必读 · 中华经典</div>
+    <div style="color:white;font-size:64px;font-weight:900;font-family:var(--font-head);line-height:1.1;margin-bottom:8px;">西游记</div>
+    <div style="color:var(--gold);font-size:22px;font-weight:700;letter-spacing:.3em;margin-bottom:24px;">少 年 精 读</div>
+    <div style="color:rgba(255,255,255,.5);font-size:15px;max-width:420px;margin:0 auto 32px;line-height:1.8;">
+      一根金箍棒，打遍九九八十一难。<br>跟着孙悟空，走一遍十万八千里的成长之路。
+    </div>
+    <div style="display:flex;gap:16px;justify-content:center;font-size:40px;">🐒 🐷 ⚔️ 🧘 🐴</div>
+  </div>
+
+  <div style="background:var(--gold-light);border-left:4px solid var(--gold);padding:18px 32px;margin:32px 40px;">
+    <div style="font-weight:800;color:var(--gold);font-size:14px;margin-bottom:10px;">📖 如何使用这本书</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:13px;color:var(--ink-mid);">
+      <div>▶ 建议按章节顺序阅读，每章约15分钟</div>
+      <div>▶ 读完每章后认真回答"动动脑筋"的问题</div>
+      <div>▶ 第38-54章是专题分析，可以单独阅读</div>
+      <div>▶ 看看书里哪些妖怪是神仙的坐骑！</div>
+    </div>
+  </div>
+
+  <div style="padding:8px 40px 40px;">
+    <div style="font-size:24px;font-weight:900;font-family:var(--font-head);color:var(--ink);margin-bottom:24px;">全部章节</div>
+    
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第一部·石猴出世</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">洪荒远古 · 孙悟空从仙石出生，拜师学艺，大闹天宫，被压五行山</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch01.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌋</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第01章 · 洪荒远古</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">石猴出世</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">仙石崩裂，美猴王登基</div>
+        </div>
+      </a>
+      <a href="ch02.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🧙</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第02章 · 洪荒远古</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">拜师学艺</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">菩提祖师传七十二变</div>
+        </div>
+      </a>
+      <a href="ch03.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌊</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第03章 · 洪荒远古</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">大闹龙宫</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">东海借宝，得如意金箍棒</div>
+        </div>
+      </a>
+      <a href="ch04.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">👑</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第04章 · 天庭神界</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">大闹天宫</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">齐天大圣，被压五行山</div>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第二部·取经开始</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">大唐贞观年间 · 唐僧出发，四人团队聚齐，取经路正式开始</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch05.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌟</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第05章 · 大唐贞观</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">唐僧的前世与出发</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">金蝉子转世，踏上西行路</div>
+        </div>
+      </a>
+      <a href="ch06.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⛰️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第06章 · 大唐贞观</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">孙悟空出山</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">五行山下，戴上金箍</div>
+        </div>
+      </a>
+      <a href="ch07.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐷</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第07章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">白龙马与猪八戒</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">鹰愁涧白龙、高老庄天蓬</div>
+        </div>
+      </a>
+      <a href="ch08.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⚔️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第08章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">沙和尚加入</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">流沙河，四人团队成型</div>
+        </div>
+      </a>
+      <a href="ch09.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">💀</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第09章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">三打白骨精</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">三次被骗，唐僧赶走悟空</div>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第三部·西行九九难</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">取经途中 · 白骨精、红孩儿、车迟国……九九八十一难一一历过</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch10.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌿</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第10章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">五庄观人参果</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">偷果推树，请菩萨救树</div>
+        </div>
+      </a>
+      <a href="ch11.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🔥</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第11章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">红孩儿三昧真火</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">牛魔王之子，火烧孙悟空</div>
+        </div>
+      </a>
+      <a href="ch12.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">👑</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第12章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">乌鸡国国王冒充</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">真假国王，井中救真王</div>
+        </div>
+      </a>
+      <a href="ch13.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⚡</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第13章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">车迟国斗法</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">虎力鹿力羊力，悟空大显神通</div>
+        </div>
+      </a>
+      <a href="ch14.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌊</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第14章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">通天河老鼋</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">通天河冰冻，老鼋驮过河</div>
+        </div>
+      </a>
+      <a href="ch15.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🪄</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第15章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">金箍棒大战</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">各路神魔，金箍棒无所不破</div>
+        </div>
+      </a>
+      <a href="ch16.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐂</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第16章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">金兜山青牛精</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">太上老君的青牛，圈走兵器</div>
+        </div>
+      </a>
+      <a href="ch17.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🦁</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第17章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">狮驼岭三大妖</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">三只妖王联手，全军覆没</div>
+        </div>
+      </a>
+      <a href="ch18.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">👸</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第18章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">女儿国</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">唐僧差点娶了女王</div>
+        </div>
+      </a>
+      <a href="ch19.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐵</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第19章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">真假孙悟空</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">六耳猕猴冒充，如来辨真假</div>
+        </div>
+      </a>
+      <a href="ch20.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🔥</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第20章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">火焰山借扇</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">铁扇公主三次借扇</div>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第四部·各路妖魔</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">取经途中 · 盘丝洞、狮驼岭、女儿国……更多奇妙冒险</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch21.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🕷️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第21章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">盘丝洞七蜘蛛</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">七个蜘蛛精，八戒偷浴</div>
+        </div>
+      </a>
+      <a href="ch22.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⚔️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第22章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">狮驼国</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">三大妖王各有后台</div>
+        </div>
+      </a>
+      <a href="ch23.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">💊</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第23章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">朱紫国</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">国王生病，悟空行医</div>
+        </div>
+      </a>
+      <a href="ch24.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">💎</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第24章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">金光寺</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">祭赛国失宝，悟空寻珠</div>
+        </div>
+      </a>
+      <a href="ch25.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌩️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第25章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">小雷音寺</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">弥勒变妖，唐僧被骗入洞</div>
+        </div>
+      </a>
+      <a href="ch26.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">😂</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第26章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">七绝山</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">稀柿衕，最奇葩的一难</div>
+        </div>
+      </a>
+      <a href="ch27.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🦌</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第27章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">比丘国</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">白鹿精害儿，悟空巧破局</div>
+        </div>
+      </a>
+      <a href="ch28.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">✂️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第28章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">灭法国</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">悟空剃头大赦一城和尚</div>
+        </div>
+      </a>
+      <a href="ch29.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐆</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第29章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">隐雾山</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">豹头山豹子精</div>
+        </div>
+      </a>
+      <a href="ch30.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐰</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第30章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">天竺国玉兔</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">月宫玉兔变公主骗婚</div>
+        </div>
+      </a>
+      <a href="ch31.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌧️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第31章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">凤仙郡求雨</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">凤仙郡三年无雨，悟空求雨</div>
+        </div>
+      </a>
+      <a href="ch32.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⚔️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第32章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">玉华州</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">三王子学武，悟空传艺</div>
+        </div>
+      </a>
+      <a href="ch33.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🏮</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第33章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">金平府</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">犀牛精窃取佛灯光焰</div>
+        </div>
+      </a>
+      <a href="ch34.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌸</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第34章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">天竺婚配</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">玉兔精冒充公主，想嫁唐僧</div>
+        </div>
+      </a>
+      <a href="ch35.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🏠</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第35章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">铜台府</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">寇员外遭难，真假客栈</div>
+        </div>
+      </a>
+      <a href="ch36.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⛵</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第36章 · 取经途中</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">凌云渡</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">无底船渡，唐僧脱胎换骨</div>
+        </div>
+      </a>
+      <a href="ch37.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">📜</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第37章 · 灵山极乐</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">雷音寺取经</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">如来赐经，五圣成真</div>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第五部·功成取经</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">取经终点 · 雷音寺取经，五圣成真，功德圆满</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch38.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐒</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第38章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">孙悟空：从石猴到斗战胜佛</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">成长之路的完整分析</div>
+        </div>
+      </a>
+      <a href="ch39.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🧘</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第39章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">唐僧：肉眼凡胎的坚持</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">金蝉子与取经执念</div>
+        </div>
+      </a>
+      <a href="ch40.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🐷</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第40章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">猪八戒：最真实的好汉</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">天蓬元帅的贪吃日常</div>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div style="margin-bottom:48px;">
+      <div style="background:linear-gradient(135deg,#C8860A,#E8A020);color:white;padding:16px 24px;border-radius:var(--r) var(--r) 0 0;margin-bottom:16px;">
+        <div style="font-size:20px;font-weight:900;">第六部·人物专题</div>
+        <div style="font-size:13px;opacity:.8;margin-top:4px;">西游全书 · 人物分析、神话世界、成语与文化遗产</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+        
+      <a href="ch41.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">⚔️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第41章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">沙和尚：最低调的功臣</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">卷帘大将的忠实担当</div>
+        </div>
+      </a>
+      <a href="ch42.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">👹</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第42章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">妖怪们：背后都有靠山</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">西游记的妖怪体系</div>
+        </div>
+      </a>
+      <a href="ch43.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">💡</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第43章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">取经路上的道理</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">九九八十一难的真正意义</div>
+        </div>
+      </a>
+      <a href="ch44.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌏</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第44章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">西游记的神话世界</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">天庭、龙宫、地府、西天</div>
+        </div>
+      </a>
+      <a href="ch45.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">☀️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第45章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">如来与观音：最聪明的局中人</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">取经背后的更大谋划</div>
+        </div>
+      </a>
+      <a href="ch46.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">😂</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第46章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">最好笑的场景</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">猪八戒十大搞笑时刻</div>
+        </div>
+      </a>
+      <a href="ch47.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">😢</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第47章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">最感人的场景</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">师徒情深的泪点时刻</div>
+        </div>
+      </a>
+      <a href="ch48.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">😱</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第48章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">最惊险的场景</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">九死一生的极限时刻</div>
+        </div>
+      </a>
+      <a href="ch49.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">❤️</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第49章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">师徒四人的友情</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">争吵与和好，情谊的本质</div>
+        </div>
+      </a>
+      <a href="ch50.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">📚</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第50章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">西游记 vs 真实历史</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">玄奘取经的真实故事</div>
+        </div>
+      </a>
+      <a href="ch51.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🌟</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第51章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">西游记的影响力</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">孙悟空在中国文化中的地位</div>
+        </div>
+      </a>
+      <a href="ch52.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🤔</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第52章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">如果你是取经队的一员</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">换位思考，你会怎么做</div>
+        </div>
+      </a>
+      <a href="ch53.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">📖</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第53章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">西游记的成语与名句</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">来自西游记的语言宝藏</div>
+        </div>
+      </a>
+      <a href="ch54.html" style="text-decoration:none;">
+        <div style="background:white;border:1px solid var(--border);border-radius:var(--r);padding:16px;
+                    transition:all .2s;cursor:pointer;"
+             onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,.1)'"
+             onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <span style="font-size:28px;">🎁</span>
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;">第54章 · 人物专题</div>
+              <div style="font-size:15px;font-weight:900;color:var(--ink);">给少年的话</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">西游记送给你的礼物</div>
+        </div>
+      </a>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#1A0A00,#7B3A00);padding:32px 48px;text-align:center;">
+    <div style="color:var(--gold);font-size:18px;font-weight:700;font-family:var(--font-head);">
+      踏遍万水千山，取得真经归来。
+    </div>
+    <div style="color:rgba(255,255,255,.4);font-size:12px;margin-top:8px;">——《西游记》精神</div>
+  </div>
+  <div class="spine"></div>
+</div>
+</body>
+</html>
